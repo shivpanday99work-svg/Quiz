@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ASHVANI is a simple quiz and learning platform for practising and tracking your progress.">
+  <title>ASHVANI | Quiz & Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ASHVANI home"><span class="brand-mark">A</span> ASHVANI</a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#quizzes">Quizzes</a>
+      <a href="#progress">Progress</a>
+      <a href="#about">About</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle colour theme">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="dashboard">
+      <div>
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1>Learn something<br><span>new every day.</span></h1>
+        <p class="hero-copy">Choose a subject, test what you know, and keep an eye on your progress.</p>
+        <a class="primary-btn" href="#quizzes">Explore quizzes <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front"><span class="art-icon">✦</span><strong>Keep learning.</strong><small>One question at a time.</small><div class="art-line"></div><div class="art-line short"></div></div>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="overview-title">
+      <div class="section-heading"><div><p class="eyebrow">YOUR OVERVIEW</p><h2 id="overview-title">Progress at a glance</h2></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▣</span><p>Quizzes completed</p><strong id="completedCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon blue">◎</span><p>Average accuracy</p><strong id="averageAccuracy">0%</strong></article>
+        <article class="stat-card"><span class="stat-icon orange">♛</span><p>Best score</p><strong id="bestScore">0%</strong></article>
+        <article class="stat-card"><span class="stat-icon green">✧</span><p>Total points</p><strong id="totalPoints">0</strong></article>
+      </div>
+    </section>
+
+    <section class="section" id="quizzes">
+      <div class="section-heading"><div><p class="eyebrow">PICK A SUBJECT</p><h2>What would you like to practise?</h2></div><span class="muted" id="subjectCount">6 subjects</span></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+
+    <section class="section progress-section" id="progress">
+      <div class="section-heading"><div><p class="eyebrow">KEEP MOVING FORWARD</p><h2>Your recent activity</h2></div><button id="downloadHistory" class="secondary-btn">↓ Download history</button></div>
+      <div class="panel">
+        <div id="historyList" class="history-list"><p class="empty-state">Your completed quizzes will appear here.</p></div>
+      </div>
+      <div class="panel best-panel">
+        <div><h3>Personal best</h3><p class="muted">Your highest scoring attempts</p></div>
+        <div id="bestList" class="best-list"><p class="empty-state">Your best results will show here.</p></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <p class="eyebrow">ABOUT THE PROJECT</p>
+      <h2>Built for curious minds.</h2>
+      <p>ASHVANI is a browser-based quiz project created to make everyday practice a little more engaging. It brings subject-wise quizzes, instant feedback, and a simple progress overview into one place.</p>
+      <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span></div>
+    </section>
+    <footer>© <span id="year"></span> ASHVANI. Built to learn, practise and improve.</footer>
+  </main>
+
+  <div class="modal" id="quizModal" aria-hidden="true">
+    <div class="quiz-dialog">
+      <div class="quiz-top"><div><p class="eyebrow" id="quizSubject">SUBJECT</p><h2 id="quizTitle">Quiz</h2></div><button id="closeQuiz" class="icon-btn" aria-label="Close quiz">✕</button></div>
+      <div class="quiz-meta"><span id="questionCounter">Question 1 of 5</span><span id="timer">00:30</span></div>
+      <div class="progress-track"><div id="questionProgress"></div></div>
+      <h3 id="questionText" class="question-text"></h3>
+      <div id="options" class="options"></div>
+      <div class="quiz-footer"><span id="answerHint" class="muted">Choose one answer to continue.</span><button id="nextQuestion" class="primary-btn" disabled>Next question →</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal" aria-hidden="true">
+    <div class="result-dialog">
+      <button id="closeResult" class="icon-btn close-result" aria-label="Close results">✕</button>
+      <div class="result-symbol">✓</div><p class="eyebrow">QUIZ COMPLETED</p><h2 id="resultTitle">Well done!</h2>
+      <div class="score-ring"><strong id="resultPercent">0%</strong><span>YOUR SCORE</span></div>
+      <p id="resultSummary" class="muted"></p>
+      <div id="answerReview" class="answer-review"></div>
+      <div class="result-actions"><button id="downloadResult" class="secondary-btn">↓ Download result</button><button id="backToDashboard" class="primary-btn">Back to dashboard</button></div>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
